@@ -1,34 +1,31 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<meta charset="utf-8">
-	<title>Unit tests for Walkthrough</title>
-	<!-- 注意：这里改为 resource-roots (复数) -->
-	<script id="sap-ui-bootstrap"
-			src="/resources/sap-ui-core.js"
-			data-sap-ui-resource-roots='{
-                "sap.ui.demo.walkthrough": "../../",
-                "test": "./"
-            }'
-            data-sap-ui-async="true">
-	</script>
-	<script>
-		// 1. 先加载 QUnit 相关的核心库
-		sap.ui.require([
-			"sap/ui/thirdparty/qunit",
-			"sap/ui/qunit/qunit-css",
-			"sap/ui/qunit/qunit-junit",
-			"sap/ui/qunit/qunit-coverage"
-		], function() {
-			// 2. 等 QUnit 加载完毕后，再去加载你的启动脚本
-			sap.ui.require([
-				"test/unit/model/unitTests.qunit"
-			]);
-		});
-	</script>
+    <meta charset="utf-8">
+    <title>Unit tests for Walkthrough</title>
+
+    <link rel="stylesheet" type="text/css" href="/resources/sap/ui/thirdparty/qunit-2.css" />
+    <script src="/resources/sap/ui/thirdparty/qunit-2.js"></script>
+    <script src="/resources/sap/ui/qunit/qunit-junit.js"></script>
+    <script src="/resources/sap/ui/qunit/qunit-coverage.js"></script>
+
+    <!-- 注意：这里不要手动引入 sinon.js 了，让 formatter.js 去 require 它 -->
+    <script id="sap-ui-bootstrap"
+            src="/resources/sap-ui-core.js"
+            data-sap-ui-resource-roots='{
+                "sap.ui.demo.walkthrough": "../../../",
+                "test": "../../"
+            }'>
+    </script>
+
+    <script>
+        sap.ui.require([
+            "test/unit/model/unitTests.qunit"
+        ]);
+    </script>
 </head>
 <body>
-	<div id="qunit"></div>
-	<div id="qunit-fixture"></div>
+    <div id="qunit"></div>
+    <div id="qunit-fixture"></div>
 </body>
 </html>
