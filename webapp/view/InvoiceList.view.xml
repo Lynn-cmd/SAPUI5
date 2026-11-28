@@ -13,7 +13,7 @@
         width="auto"
         items="{
                 path:'invoice>/Invoices',
-                sorter: { path: 'invoice>ProductName', 
+                sorter: { path: 'ProductName', 
                         descending: false ,
                         group: true}
                 }">
