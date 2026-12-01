@@ -17,7 +17,7 @@ sap.ui.define([
 				autoRespondAfter: oUriParameters.get("serverDelay") || 1000
 			});
 			// simulate
-			var sPath = sap.ui.require.toUrl("sap.ui.demo.wt.localService");
+			var sPath = sap.ui.require.toUrl("sap.ui.demo.walkthrough/localService");
 			oMockServer.simulate(sPath + "/metadata.xml", sPath + "/mockdata");
 			// start
 			oMockServer.start();
