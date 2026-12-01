@@ -43,6 +43,23 @@ sap.ui.define([
             var oList = this.byId("invoiceList");
             var oBinding = oList.getBinding("items");
             oBinding.filter(aFilter); // 传入filter数组，进行过滤
+        },
+
+        onSelectInvoice: function(oEvent) {
+            var oItem = oEvent.getSource();
+            var oBindingContext = oItem.getBindingContext("invoice");
+            if (!oBindingContext) {
+                return;
+            }
+
+            // 当前行的 binding path，例如 "/Invoices/4"
+            var sPath = oBindingContext.getPath();
+            var sInvoiceId = sPath.substring(sPath.lastIndexOf("/") + 1);
+
+            var oRouter = sap.ui.core.UIComponent.getRouterFor(this);
+            oRouter.navTo("detail", {
+                invoiceId: sInvoiceId
+            });
         }
         
 	});

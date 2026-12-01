@@ -1,0 +1,99 @@
+<mvc:View
+    controllerName="sap.ui.demo.walkthrough.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <Page
+        title="{i18n>detailPagetitle}"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+        class="sapUiResponsiveContentPadding">
+
+        <ObjectHeader
+            title="{invoice>ProductName}"
+            number="{
+                parts: [
+                    {path: 'invoice>ExtendedPrice'},
+                    {path: 'view>/currency'}
+                ],
+                type: 'sap.ui.model.type.Currency',
+                formatOptions: { showMeasure: false }
+            }"
+            numberUnit="{view>/currency}"
+            numberState="{= ${invoice>ExtendedPrice} > 50 ? 'Error' : 'Success' }"
+            statusText="{ path: 'invoice>Status', formatter: '.formatter.statusText' }"
+            icon="sap-icon://document-text"
+            responsive="true">
+
+            <attributes>
+                <ObjectAttribute title="{i18n>detailQuantity}" text="{invoice>Quantity}" />
+                <ObjectAttribute title="{i18n>invoiceListShipperName}" text="{invoice>ShipperName}" />
+                <ObjectAttribute
+                    title="{i18n>invoiceListShipDate}"
+                    text="{
+                        path: 'invoice>ShippedDate',
+                        type: 'sap.ui.model.type.Date',
+                        formatOptions: {
+                            style: 'medium',
+                            source: { pattern: 'yyyy-MM-ddTHH:mm:ss' }
+                        }
+                    }" />
+            </attributes>
+        </ObjectHeader>
+
+        <VBox class="sapUiResponsiveMargin" width="auto">
+
+            <Panel headerText="{i18n>detailSectionOrder}" width="auto" class="sapUiResponsiveMargin">
+                <content>
+                    <HBox alignItems="Center" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom">
+                        <Label text="{i18n>detailProduct}" width="10rem" />
+                        <Text text="{invoice>ProductName}" />
+                    </HBox>
+                    <HBox alignItems="Center" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom">
+                        <Label text="{i18n>detailQuantity}" width="10rem" />
+                        <Text text="{invoice>Quantity}" />
+                    </HBox>
+                    <HBox alignItems="Center" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom">
+                        <Label text="{i18n>detailTotalAmount}" width="10rem" />
+                        <Text text="{
+                            parts: [
+                                {path: 'invoice>ExtendedPrice'},
+                                {path: 'view>/currency'}
+                            ],
+                            type: 'sap.ui.model.type.Currency',
+                            formatOptions: { showMeasure: true }
+                        }" />
+                    </HBox>
+                    <HBox alignItems="Center" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom">
+                        <Label text="{i18n>detailStatus}" width="10rem" />
+                        <ObjectStatus
+                            text="{ path: 'invoice>Status', formatter: '.formatter.statusText' }"
+                            state="{= ${invoice>Status} === 'A' ? 'Success' : (${invoice>Status} === 'D' ? 'Error' : 'Warning') }" />
+                    </HBox>
+                </content>
+            </Panel>
+
+            <Panel headerText="{i18n>detailSectionDelivery}" width="auto" class="sapUiResponsiveMargin">
+                <content>
+                    <HBox alignItems="Center" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom">
+                        <Label text="{i18n>invoiceListShipperName}" width="10rem" />
+                        <Text text="{invoice>ShipperName}" />
+                    </HBox>
+                    <HBox alignItems="Center" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom">
+                        <Label text="{i18n>invoiceListShipDate}" width="10rem" />
+                        <Text text="{
+                            path: 'invoice>ShippedDate',
+                            type: 'sap.ui.model.type.Date',
+                            formatOptions: {
+                                style: 'medium',
+                                source: { pattern: 'yyyy-MM-ddTHH:mm:ss' }
+                            }
+                        }" />
+                    </HBox>
+                </content>
+            </Panel>
+
+        </VBox>
+    </Page>
+</mvc:View>

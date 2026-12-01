@@ -13,6 +13,8 @@ sap.ui.define([
                     return resourceBundle.getText("invoiceStatusB");
                 case "C":
                     return resourceBundle.getText("invoiceStatusC");
+                case "D":
+                    return resourceBundle.getText("invoiceStatusD");
                 default:
                     return sStatus;
             }

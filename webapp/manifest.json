@@ -48,6 +48,46 @@
                 "uri": "Invoices.json"
             }
         },
+
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "viewPath": "sap.ui.demo.walkthrough.view",
+                "controlId": "app",
+                "controlAggregation": "pages",
+                "async": true
+                 
+            },
+            "routes":[
+                {
+                     "pattern": "",
+                    "name": "overview",
+                    "target": "overview"
+                },
+                {
+                    "pattern": "detail/{invoiceId}",
+                    "name": "detail",
+                    "target": "detail"
+                }                   
+                 
+                ],
+                "targets": {
+                    "overview": {
+                        "viewId": "overview",
+                        "viewName": "Overview",
+                        "viewType": "XML",
+                        "async": true
+                    },
+                    "detail": {
+                        "viewId": "detail",
+                        "viewName": "Detail",
+                        "viewType": "XML",
+                        "async": true
+                    }
+
+                }
+        },
         "rootView": {
             "viewName": "sap.ui.demo.walkthrough.view.App",
             "type": "XML",
