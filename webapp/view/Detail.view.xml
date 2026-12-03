@@ -1,13 +1,14 @@
 <mvc:View
     controllerName="sap.ui.demo.walkthrough.controller.Detail"
     xmlns:mvc="sap.ui.core.mvc"
+    xmlns:wt="sap.ui.demo.walkthrough.control"
     xmlns="sap.m"
     displayBlock="true">
 
     <Page
         title="{i18n>detailPagetitle}"
         showNavButton="true"
-        navButtonPress="onNavBack"
+        navButtonPress="onPageNavButtonPress"
         class="sapUiResponsiveContentPadding">
 
         <ObjectHeader
@@ -22,11 +23,12 @@
             }"
             numberUnit="{view>/currency}"
             numberState="{= ${invoice>ExtendedPrice} > 50 ? 'Error' : 'Success' }"
-            statusText="{ path: 'invoice>Status', formatter: '.formatter.statusText' }"
             icon="sap-icon://document-text"
             responsive="true">
 
             <attributes>
+                <ObjectAttribute title="{i18n>detailStatus}"
+                    text="{ path: 'invoice>Status', formatter: '.formatter.statusText' }" />
                 <ObjectAttribute title="{i18n>detailQuantity}" text="{invoice>Quantity}" />
                 <ObjectAttribute title="{i18n>invoiceListShipperName}" text="{invoice>ShipperName}" />
                 <ObjectAttribute
@@ -95,5 +97,8 @@
             </Panel>
 
         </VBox>
+
+        <wt:ProductRating id="productRating" class="sapUiSmallMarginBeginEnd" change="onRatingChange"/>
+        
     </Page>
 </mvc:View>

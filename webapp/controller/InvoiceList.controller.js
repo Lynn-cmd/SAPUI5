@@ -7,11 +7,12 @@ sap.ui.define([
     "sap/ui/model/FilterOperator"
     
 ], function(
+    // 上面引用的顺序，和下面传参的顺序 这两个顺序要一致
 	Controller,
 	JSONModel,
 	formatter,
 	Filter,
-	FilterOperator // 上面引用的顺序，和下面传参的顺序 这两个顺序要一致
+	FilterOperator 
 ) {
 	"use strict";
 
@@ -23,6 +24,8 @@ sap.ui.define([
          * @override
          * @returns {void|undefined}
          */
+
+        // 初始化函数
         onInit: function() {
 
             var oViewModel = new JSONModel({
@@ -30,7 +33,7 @@ sap.ui.define([
             });
             this.getView().setModel(oViewModel,"view")
         },
-
+        // 点击搜索按钮，进行过滤
         onFilterInvoices: function(oEvent) {
 
             //Build filter array
@@ -39,12 +42,13 @@ sap.ui.define([
             if (sQuery) {
                 aFilter.push(new Filter("ProductName", FilterOperator.Contains, sQuery));
             }
-            // filter binding
+            // apply filter to binding
             var oList = this.byId("invoiceList");
             var oBinding = oList.getBinding("items");
             oBinding.filter(aFilter); // 传入filter数组，进行过滤
         },
 
+        // 点击行，跳转到详情页
         onSelectInvoice: function(oEvent) {
             var oItem = oEvent.getSource();
             var oBindingContext = oItem.getBindingContext("invoice");
